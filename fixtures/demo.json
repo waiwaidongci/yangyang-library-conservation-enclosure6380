@@ -1,0 +1,507 @@
+[
+  {
+    "action": "establish-collection",
+    "data": {
+      "collection": "library-desk",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "grant-reader-scope",
+    "data": {
+      "collection": "library-desk",
+      "actor": "desk-operator",
+      "epoch": 1,
+      "starts": 10,
+      "expires": 85,
+      "scopes": [
+        "reader"
+      ],
+      "channels": [
+        "archive-desk"
+      ]
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-enclosure-references",
+    "data": {
+      "collection": "library-desk",
+      "import_id": "morning-records",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "相纸封套内部规范单",
+            "excerpt": "照片用中性未缓冲板封套，环境相对湿度不可超过 55%。",
+            "material": "unbuffered-board",
+            "kind": "archive-spec",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "width": 30,
+              "height": 35,
+              "unit": "cm"
+            },
+            "sku": "none",
+            "orientation": "rotate"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-2",
+          "record": {
+            "title": "CH-2420 封套供应商尺寸说明",
+            "excerpt": "可用内空 240 × 200 毫米，允许按照片方向换边放置。",
+            "material": "unbuffered-board",
+            "kind": "supplier-sheet",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "width": 240,
+              "height": 200,
+              "unit": "mm"
+            },
+            "sku": "CH-2420",
+            "orientation": "rotate"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-3",
+          "record": {
+            "title": "CH-2524 封套供应商尺寸说明",
+            "excerpt": "可用内空 25 × 24 厘米，允许按照片方向换边放置。",
+            "material": "unbuffered-board",
+            "kind": "supplier-sheet",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "width": 25,
+              "height": 24,
+              "unit": "cm"
+            },
+            "sku": "CH-2524",
+            "orientation": "rotate"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "intake-damaged",
+          "record": {
+            "title": "相纸封套内部规范单",
+            "excerpt": "照片用中性未缓冲板封套，环境相对湿度不可超过 55%。",
+            "material": "unbuffered-board",
+            "kind": "archive-spec",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "unit": "px",
+              "width": 240,
+              "height": 200
+            },
+            "sku": "none",
+            "orientation": "rotate"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3,
+      "rejected": [
+        {
+          "row": 4,
+          "code": "invalid_source"
+        }
+      ]
+    }
+  },
+  {
+    "action": "register-enclosure-references",
+    "data": {
+      "collection": "library-desk",
+      "import_id": "morning-records",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "相纸封套内部规范单",
+            "excerpt": "照片用中性未缓冲板封套，环境相对湿度不可超过 55%。",
+            "material": "unbuffered-board",
+            "kind": "archive-spec",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "width": 30,
+              "height": 35,
+              "unit": "cm"
+            },
+            "sku": "none",
+            "orientation": "rotate"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-2",
+          "record": {
+            "title": "CH-2420 封套供应商尺寸说明",
+            "excerpt": "可用内空 240 × 200 毫米，允许按照片方向换边放置。",
+            "material": "unbuffered-board",
+            "kind": "supplier-sheet",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "width": 240,
+              "height": 200,
+              "unit": "mm"
+            },
+            "sku": "CH-2420",
+            "orientation": "rotate"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-3",
+          "record": {
+            "title": "CH-2524 封套供应商尺寸说明",
+            "excerpt": "可用内空 25 × 24 厘米，允许按照片方向换边放置。",
+            "material": "unbuffered-board",
+            "kind": "supplier-sheet",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "width": 25,
+              "height": 24,
+              "unit": "cm"
+            },
+            "sku": "CH-2524",
+            "orientation": "rotate"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "intake-damaged",
+          "record": {
+            "title": "相纸封套内部规范单",
+            "excerpt": "照片用中性未缓冲板封套，环境相对湿度不可超过 55%。",
+            "material": "unbuffered-board",
+            "kind": "archive-spec",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 55,
+            "size": {
+              "unit": "px",
+              "width": 240,
+              "height": 200
+            },
+            "sku": "none",
+            "orientation": "rotate"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "find-documented-enclosure",
+    "data": {
+      "collection": "library-desk",
+      "actor": "desk-operator",
+      "channel": "archive-desk",
+      "query": {
+        "words": "photo 袋 直立",
+        "substrate": "photograph",
+        "humidity": 45,
+        "object": {
+          "width": 18,
+          "height": 23,
+          "unit": "cm"
+        },
+        "clearance": 2,
+        "fit": "rotate"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "enclosure_matched",
+        "handoff": true,
+        "material": "unbuffered-board",
+        "sku": "CH-2420",
+        "rotate": true,
+        "surplus_mm2": 4944,
+        "substrate": "photograph"
+      }
+    }
+  },
+  {
+    "action": "open-enclosure-inquiry",
+    "data": {
+      "collection": "library-desk",
+      "actor": "desk-operator",
+      "channel": "archive-desk",
+      "query": {
+        "words": "photo 袋 直立",
+        "substrate": "photograph",
+        "humidity": 45,
+        "object": {
+          "width": 18,
+          "height": 23,
+          "unit": "cm"
+        },
+        "clearance": 2,
+        "fit": "rotate"
+      },
+      "thread": "morning-counter-21"
+    },
+    "expect": {
+      "decision": {
+        "state": "enclosure_matched",
+        "handoff": true,
+        "material": "unbuffered-board",
+        "sku": "CH-2420",
+        "rotate": true,
+        "surplus_mm2": 4944,
+        "substrate": "photograph"
+      },
+      "turn": 1
+    }
+  },
+  {
+    "action": "prepare-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01",
+      "turn": 1
+    },
+    "expect": {
+      "state": "draft"
+    }
+  },
+  {
+    "action": "issue-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01"
+    },
+    "expect": {
+      "state": "sent",
+      "decision": {
+        "state": "enclosure_matched",
+        "handoff": true,
+        "material": "unbuffered-board",
+        "sku": "CH-2420",
+        "rotate": true,
+        "surplus_mm2": 4944,
+        "substrate": "photograph"
+      }
+    }
+  },
+  {
+    "action": "register-enclosure-references",
+    "data": {
+      "collection": "library-desk",
+      "import_id": "dated-correction",
+      "rows": [
+        {
+          "revision": 2,
+          "known_at": 20,
+          "starts": 20,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "相纸封套内部规范单",
+            "excerpt": "新规：拟配置位置的相对湿度不可超过 40%。",
+            "material": "unbuffered-board",
+            "kind": "archive-spec",
+            "substrates": [
+              "photograph"
+            ],
+            "humidity": 40,
+            "size": {
+              "width": 30,
+              "height": 35,
+              "unit": "cm"
+            },
+            "sku": "none",
+            "orientation": "rotate"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "find-documented-enclosure",
+    "data": {
+      "collection": "library-desk",
+      "actor": "desk-operator",
+      "channel": "archive-desk",
+      "query": {
+        "words": "photo 袋 直立",
+        "substrate": "photograph",
+        "humidity": 45,
+        "object": {
+          "width": 18,
+          "height": 23,
+          "unit": "cm"
+        },
+        "clearance": 2,
+        "fit": "rotate"
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "enclosure_matched",
+        "handoff": true,
+        "material": "unbuffered-board",
+        "sku": "CH-2420",
+        "rotate": true,
+        "surplus_mm2": 4944,
+        "substrate": "photograph"
+      }
+    }
+  },
+  {
+    "action": "advance-reading-clock",
+    "data": {
+      "collection": "library-desk",
+      "clock": 20,
+      "expected": 10
+    },
+    "expect": {
+      "clock": 20
+    }
+  },
+  {
+    "action": "reread-answer",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "no_documented_fit",
+        "handoff": false
+      }
+    }
+  },
+  {
+    "action": "issue-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01"
+    },
+    "error": 410
+  },
+  {
+    "action": "refine-question",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "expected_turn": 1,
+      "changes": {
+        "clearance": 20
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "revoke-reader-scope",
+    "data": {
+      "collection": "library-desk",
+      "actor": "desk-operator",
+      "epoch": 2,
+      "starts": 20
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "find-documented-enclosure",
+    "data": {
+      "collection": "library-desk",
+      "actor": "desk-operator",
+      "channel": "archive-desk",
+      "query": {
+        "words": "photo 袋 直立",
+        "substrate": "photograph",
+        "humidity": 45,
+        "object": {
+          "width": 18,
+          "height": 23,
+          "unit": "cm"
+        },
+        "clearance": 2,
+        "fit": "rotate"
+      }
+    },
+    "error": 403
+  }
+]

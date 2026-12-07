@@ -1,5 +1,5 @@
 """Integrate live source ingestion, audience decisions and evidence handoffs."""
-from . import audience, conversations, retrieval, sources, synthesis
+from . import audience, conversations, inquiries, retrieval, sources, synthesis
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     audience.configure(db)
     retrieval.configure(db)
     conversations.configure(db)
+    inquiries.configure(db)
 
 
 def import_sources(db, data):
@@ -38,6 +39,9 @@ ACTIONS = {
     "prepare-handoff": conversations.prepare,
     "issue-handoff": conversations.issue,
     "cancel-handoff": conversations.cancel,
+    "allocate-enclosure-inquiry": inquiries.allocate,
+    "answer-enclosure-inquiry": inquiries.answer,
+    "reread-enclosure-inquiry": inquiries.reread,
 }
 
 REPLAY_ACTIONS = set()

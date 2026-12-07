@@ -42,6 +42,7 @@ service/             业务服务包
     retrieval.py       Build Unicode postings and produce versioned citations from eligible sources.
     sources.py         Persist a versioned source catalog and its effective reading clock.
     synthesis.py       Apply source-backed business rules and produce an extractive decision.
+    inquiries.py       Allocate one scarce supplier reply across batches and freeze excerpts.
     workflow.py        Integrate live source ingestion, audience decisions and evidence handoffs.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入

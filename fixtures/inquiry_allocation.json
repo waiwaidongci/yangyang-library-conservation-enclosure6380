@@ -1,0 +1,36 @@
+{
+  "collection": "library-desk",
+  "actor": "desk-operator",
+  "channel": "supplier-inquiry",
+  "allocation_id": "inquiry-2026-12-07",
+  "batches": [
+    {
+      "batch": "jia",
+      "loss_if_missed": "event_slot",
+      "deadline": 8,
+      "submitted": 6,
+      "query": {
+        "words": "旧相纸 封套 直立",
+        "substrate": "photograph",
+        "humidity": 42,
+        "object": {"width": 21, "height": 20, "unit": "cm"},
+        "clearance": 2,
+        "fit": "fixed"
+      }
+    },
+    {
+      "batch": "yi",
+      "loss_if_missed": "procurement_halt",
+      "deadline": 5,
+      "submitted": 7,
+      "query": {
+        "words": "旧相纸 封套 直立",
+        "substrate": "photograph",
+        "humidity": 42,
+        "object": {"width": 15, "height": 16, "unit": "cm"},
+        "clearance": 2,
+        "fit": "fixed"
+      }
+    }
+  ]
+}

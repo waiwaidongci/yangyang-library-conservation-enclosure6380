@@ -131,9 +131,10 @@ def _common_placement(question, guidance, sheet):
     return surplus, rotated
 
 
-def decide(question, candidates, channel, hidden, clock):
+def _documented_fits(question, candidates, channel, hidden):
+    """Collect every fit and the documents that were actually examined."""
     if channel not in CHANNELS or hidden or not candidates:
-        return _unavailable()
+        return "evidence_unavailable", [], [], []
     group = {}
     for _, item in candidates:
         record = item["record"]
@@ -152,13 +153,40 @@ def decide(question, candidates, channel, hidden, clock):
             placement = _common_placement(question, guidance, record)
             if placement is not None:
                 extra, rotated = placement
-                fit.append((extra, material, record["sku"], sheet["source"], rotated, guidance + [sheet]))
+                fit.append({"surplus_mm2": extra, "material": material, "sku": record["sku"],
+                            "source": sheet["source"], "rotate": rotated,
+                            "documents": _sorted_unique(guidance + [sheet])})
             else:
                 considered.extend(guidance + [sheet])
     if fit:
-        extra, material, sku, _, rotated, docs = min(fit, key=lambda item: item[:4])
-        return _result("enclosure_matched", True, material=material, sku=sku, rotate=rotated,
-                       surplus_mm2=extra, substrate=question["substrate"]), _sorted_unique(docs)
+        return "enclosure_matched", fit, incomplete, considered
     if incomplete and not considered:
-        return _result("specification_chain_incomplete", False), _sorted_unique(incomplete)
-    return _result("no_documented_fit", False), _sorted_unique(considered)
+        return "specification_chain_incomplete", [], incomplete, considered
+    return "no_documented_fit", [], incomplete, considered
+
+
+def decide(question, candidates, channel, hidden, clock):
+    state, fit, incomplete, considered = _documented_fits(question, candidates, channel, hidden)
+    if state == "enclosure_matched":
+        extra, material, sku, _, rotated, docs = min(
+            ((item["surplus_mm2"], item["material"], item["sku"], item["source"],
+              item["rotate"], item["documents"]) for item in fit), key=lambda item: item[:4])
+        return _result(state, True, material=material, sku=sku, rotate=rotated,
+                       surplus_mm2=extra, substrate=question["substrate"]), _sorted_unique(docs)
+    if state == "evidence_unavailable":
+        return _unavailable()
+    docs = incomplete if state == "specification_chain_incomplete" else considered
+    return _result(state, False), _sorted_unique(docs)
+
+
+def candidate_decisions(question, candidates, channel, hidden, clock):
+    """Return every documented fit using the same stable rule as ``decide``."""
+    state, fit, incomplete, considered = _documented_fits(question, candidates, channel, hidden)
+    ordered = sorted(fit, key=lambda item: (item["surplus_mm2"], item["material"],
+                                            item["sku"], item["source"]))
+    if state == "enclosure_matched":
+        return _result(state, True, substrate=question["substrate"]), ordered
+    if state == "evidence_unavailable":
+        return _unavailable()
+    docs = incomplete if state == "specification_chain_incomplete" else considered
+    return _result(state, False), _sorted_unique(docs)
